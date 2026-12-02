@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>BSmart — Communication Skills</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/communication.css">
+  <script src="../js/shared.js" defer></script>
+  <script src="../js/communication.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">B</span>
+        <span class="brand-name">B<span>Smart</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="study.html">
+          <span class="nav-icon">▤</span>
+          <span>Study Management</span>
+        </a>
+        <a class="nav-link" href="mynote.html?tool=notes">
+          <span class="nav-icon">▧</span>
+          <span>My Notes</span>
+        </a>
+        <a class="nav-link" href="mynote.html?tool=calendar">
+          <span class="nav-icon">▦</span>
+          <span>Calendar</span>
+        </a>
+        <a class="nav-link" href="mynote.html?tool=tasks">
+          <span class="nav-icon">✓</span>
+          <span>Tasks</span>
+        </a>
+        <a class="nav-link" href="mynote.html?tool=ai">
+          <span class="nav-icon">✧</span>
+          <span>AI Assistant</span>
+          <span class="nav-badge">AI</span>
+        </a>
+
+        <div class="nav-divider"></div>
+        <div class="workspace-label">PERSONAL GROWTH</div>
+
+        <a class="nav-link" href="career.html">
+          <span class="nav-icon">▱</span>
+          <span>Career Growth</span>
+        </a>
+        <a class="nav-link" href="mynote.html?tool=goals">
+          <span class="nav-icon">◎</span>
+          <span>My Goals</span>
+        </a>
+        <a class="nav-link" href="profile.html">
+          <span class="nav-icon">◉</span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-user">
+          <div class="avatar avatar-small">N</div>
+          <div class="sidebar-user-copy">
+            <strong>BSmart User</strong>
+            <span>Personal workspace</span>
+          </div>
+          <a class="user-more" href="profile.html">•••</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu-button" id="mobileMenuButton" aria-label="Open menu">☰</button>
+          <div class="communication-title-group">
+            <a class="communication-back" href="index.html"><span aria-hidden="true">←</span> Back</a>
+            <div>
+              <p class="eyebrow">COMMUNICATION SKILLS</p>
+              <h1 class="page-title">Choose a situation</h1>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-button theme-button" id="themeButton" title="Toggle theme">◐</button>
+          <a class="topbar-profile" href="profile.html">
+            <span class="avatar">N</span>
+            <span class="profile-copy">
+              <strong>My Profile</strong>
+              <small>Personal account</small>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <div class="page-container">
+        <section class="communication-section" aria-labelledby="communicationOptionsTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PRACTICE FOR REAL LIFE</p>
+              <h2 id="communicationOptionsTitle">Where do you want to communicate?</h2>
+              <p class="section-subtitle">Choose a setting to focus your communication practice.</p>
+            </div>
+          </div>
+
+          <div class="tools-grid communication-options">
+            <button class="tool-card communication-option" type="button" aria-pressed="false">
+              <span class="tool-card-top">
+                <span class="tool-icon" aria-hidden="true">▤</span>
+                <span class="tool-arrow" aria-hidden="true">↗</span>
+              </span>
+              <h3>University</h3>
+              <p>Classes, campus life, and university activities.</p>
+              <span class="tool-card-link">Choose University <b>→</b></span>
+            </button>
+
+            <button class="tool-card communication-option" type="button" aria-pressed="false">
+              <span class="tool-card-top">
+                <span class="tool-icon" aria-hidden="true">◎</span>
+                <span class="tool-arrow" aria-hidden="true">↗</span>
+              </span>
+              <h3>Society</h3>
+              <p>Community events, groups, and meeting new people.</p>
+              <span class="tool-card-link">Choose Society <b>→</b></span>
+            </button>
+
+            <button class="tool-card communication-option" type="button" aria-pressed="false">
+              <span class="tool-card-top">
+                <span class="tool-icon" aria-hidden="true">⌂</span>
+                <span class="tool-arrow" aria-hidden="true">↗</span>
+              </span>
+              <h3>Neighbour</h3>
+              <p>Friendly conversations and everyday neighbourhood life.</p>
+              <span class="tool-card-link">Choose Neighbour <b>→</b></span>
+            </button>
+
+            <button class="tool-card communication-option" type="button" aria-pressed="false">
+              <span class="tool-card-top">
+                <span class="tool-icon" aria-hidden="true">↗</span>
+                <span class="tool-arrow" aria-hidden="true">↗</span>
+              </span>
+              <h3>Abroad</h3>
+              <p>Communicating across cultures, countries, and languages.</p>
+              <span class="tool-card-link">Choose Abroad <b>→</b></span>
+            </button>
+          </div>
+
+          <p class="communication-status" id="communicationStatus" role="status" aria-live="polite">
+            Select a situation to get started.
+          </p>
+        </section>
+
+        <footer class="footer">
+          <span>© <span id="footerYear">2026</span> BSmart. All rights reserved.</span>
+          <span>Made for a smarter everyday <b>✦</b></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

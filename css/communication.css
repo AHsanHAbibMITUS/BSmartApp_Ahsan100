@@ -1,0 +1,87 @@
+.communication-section {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.communication-title-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.communication-back {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid rgba(102, 183, 255, .48);
+  border-radius: 10px;
+  background: rgba(102, 183, 255, .14);
+  color: #a9d8ff;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.communication-back:hover {
+  transform: translateX(-2px);
+  border-color: rgba(102, 183, 255, .8);
+  background: rgba(102, 183, 255, .24);
+}
+
+.communication-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 20px;
+}
+
+.communication-option {
+  width: 100%;
+  min-height: 180px;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.communication-option h3 {
+  margin: 15px 0 7px;
+  font: 700 15px Manrope, sans-serif;
+}
+
+.communication-option p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.communication-option[aria-pressed="true"] {
+  border-color: rgba(102, 183, 255, .7);
+  box-shadow: 0 0 0 2px rgba(102, 183, 255, .16);
+}
+
+.communication-status {
+  min-height: 20px;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .communication-title-group {
+    gap: 8px;
+  }
+
+  .communication-back {
+    min-height: 32px;
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .communication-options {
+    grid-template-columns: 1fr;
+  }
+}

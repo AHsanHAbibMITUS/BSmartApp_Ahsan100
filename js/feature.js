@@ -257,10 +257,10 @@ function renderAiPlaceholder(container) {
 function renderAllToolsHub(container) {
   container.innerHTML = `
     <div class="tools-grid">
-      <a class="tool-card tool-notes" href="feature.html?tool=notes"><h3>My Notes</h3><p>Write and save quick notes.</p></a>
-      <a class="tool-card tool-goals" href="feature.html?tool=goals"><h3>My Goals</h3><p>Track your personal milestones.</p></a>
-      <a class="tool-card tool-study" href="feature.html?tool=tasks"><h3>All Tasks</h3><p>Manage all your pending tasks.</p></a>
-      <a class="tool-card tool-ai" href="feature.html?tool=ai"><h3>AI Assistant</h3><p>Smart AI guidance.</p></a>
+      <a class="tool-card tool-notes" href="mynote.html?tool=notes"><h3>My Notes</h3><p>Write and save quick notes.</p></a>
+      <a class="tool-card tool-goals" href="mynote.html?tool=goals"><h3>My Goals</h3><p>Track your personal milestones.</p></a>
+      <a class="tool-card tool-study" href="mynote.html?tool=tasks"><h3>All Tasks</h3><p>Manage all your pending tasks.</p></a>
+      <a class="tool-card tool-ai" href="mynote.html?tool=ai"><h3>AI Assistant</h3><p>Smart AI guidance.</p></a>
     </div>
   `;
 }

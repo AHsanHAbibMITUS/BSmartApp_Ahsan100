@@ -171,6 +171,259 @@
 			display: none;
 		}
 
+		.file-library {
+			margin-top: 34px;
+			padding: 22px;
+			border: 1px solid var(--border);
+			border-radius: 17px;
+			background: var(--card);
+		}
+
+		.file-library-header,
+		.file-item,
+		.file-item-actions,
+		.dialog-header,
+		.dialog-actions {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+		}
+
+		.file-library-header {
+			margin-bottom: 18px;
+		}
+
+		.file-library-header h2,
+		.dialog-header h2 {
+			margin: 0;
+			font-size: 19px;
+			overflow-wrap: anywhere;
+		}
+
+		.file-library-copy,
+		.file-item-meta {
+			margin: 6px 0 0;
+			color: var(--muted);
+			font-size: 13px;
+			line-height: 1.5;
+		}
+
+		.upload-button,
+		.file-action-button {
+			display: inline-flex;
+			min-height: 40px;
+			align-items: center;
+			justify-content: center;
+			padding: 9px 13px;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			background: #292748;
+			color: #f5f6ff;
+			font: inherit;
+			font-size: 13px;
+			text-decoration: none;
+			cursor: pointer;
+		}
+
+		.upload-button:hover,
+		.file-action-button:hover {
+			border-color: var(--accent);
+		}
+
+		.visually-hidden {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			clip-path: inset(50%);
+		}
+
+		.visually-hidden:focus-visible + .upload-button {
+			outline: 3px solid var(--accent);
+			outline-offset: 3px;
+		}
+
+		.file-list {
+			display: grid;
+			gap: 10px;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.file-item {
+			min-width: 0;
+			align-items: flex-start;
+			padding: 13px;
+			border: 1px solid var(--border);
+			border-radius: 12px;
+		}
+
+		.file-item-details {
+			min-width: 0;
+			flex: 1;
+		}
+
+		.file-item-name {
+			min-width: 0;
+			margin: 0;
+			overflow-wrap: anywhere;
+			font-size: 14px;
+		}
+
+		.file-item-actions {
+			flex: 0 0 auto;
+		}
+
+		.file-empty,
+		.file-status {
+			margin: 0;
+			color: var(--muted);
+			font-size: 13px;
+		}
+
+		.file-status:not(:empty) {
+			margin-top: 12px;
+		}
+
+		.file-dialog {
+			width: min(760px, calc(100% - 28px));
+			max-height: min(90vh, 900px);
+			padding: 22px;
+			border: 1px solid var(--border);
+			border-radius: 17px;
+			background: #151b2d;
+			color: #f5f6ff;
+		}
+
+		.file-dialog::backdrop {
+			background: rgb(0 0 0 / 72%);
+		}
+
+		.dialog-header {
+			margin-bottom: 14px;
+		}
+
+		.dialog-close {
+			width: 38px;
+			height: 38px;
+			flex: 0 0 38px;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			background: var(--card);
+			color: inherit;
+			font-size: 22px;
+			cursor: pointer;
+		}
+
+		.file-preview {
+			display: grid;
+			min-height: 130px;
+			max-height: 48vh;
+			place-items: center;
+			margin-bottom: 18px;
+			overflow: auto;
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			background: #101426;
+		}
+
+		.file-preview p {
+			padding: 18px;
+			color: var(--muted);
+			text-align: center;
+		}
+
+		.file-preview pre {
+			width: 100%;
+			margin: 0;
+			padding: 16px;
+			overflow: auto;
+			color: #e4e7f2;
+			font: 13px/1.6 Consolas, monospace;
+			white-space: pre-wrap;
+			overflow-wrap: anywhere;
+		}
+
+		.file-preview img,
+		.file-preview video,
+		.file-preview iframe {
+			display: block;
+			width: 100%;
+			max-height: 48vh;
+			border: 0;
+			object-fit: contain;
+		}
+
+		.file-preview iframe {
+			height: 48vh;
+		}
+
+		.file-preview audio {
+			width: min(90%, 500px);
+		}
+
+		.file-note-label {
+			display: block;
+			margin-bottom: 7px;
+			font-size: 14px;
+			font-weight: 700;
+		}
+
+		.file-note {
+			width: 100%;
+			min-height: 110px;
+			padding: 11px;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			background: #101426;
+			color: inherit;
+			font: inherit;
+			line-height: 1.5;
+			resize: vertical;
+		}
+
+		.dialog-actions {
+			justify-content: flex-end;
+			margin-top: 12px;
+		}
+
+		.dialog-status {
+			min-height: 18px;
+			margin: 10px 0 0;
+			color: var(--muted);
+			font-size: 13px;
+		}
+
+		#file-input:disabled + .upload-button {
+			cursor: not-allowed;
+			opacity: 0.55;
+		}
+
+		@media (max-width: 520px) {
+			.file-library {
+				padding: 16px;
+			}
+
+			.file-library-header,
+			.file-item {
+				align-items: flex-start;
+				flex-direction: column;
+			}
+
+			.file-item-actions {
+				width: 100%;
+				justify-content: flex-start;
+			}
+
+			.file-dialog {
+				padding: 16px;
+			}
+		}
+
 		@media (min-width: 700px) {
 			.page {
 				padding-top: 42px;
@@ -271,6 +524,36 @@
 		</section>
 
 		<p class="status" id="page-status" role="status" aria-live="polite"></p>
+
+		<section class="file-library" aria-labelledby="file-library-title">
+			<div class="file-library-header">
+				<div>
+					<h2 id="file-library-title">My files</h2>
+					<p class="file-library-copy">Add files, open supported previews, and save notes with each file.</p>
+				</div>
+				<div>
+					<input class="visually-hidden" id="file-input" type="file" multiple>
+					<label class="upload-button" for="file-input">＋ Add files</label>
+				</div>
+			</div>
+			<ul class="file-list" id="file-list" aria-live="polite"></ul>
+			<p class="file-status" id="file-status" role="status" aria-live="polite"></p>
+		</section>
 	</main>
+
+	<dialog class="file-dialog" id="file-dialog" aria-labelledby="file-dialog-title">
+		<div class="dialog-header">
+			<h2 id="file-dialog-title">File reader</h2>
+			<button class="dialog-close" id="close-file-dialog" type="button" aria-label="Close file reader">×</button>
+		</div>
+		<div class="file-preview" id="file-preview"></div>
+		<label class="file-note-label" for="file-note">Notes</label>
+		<textarea class="file-note" id="file-note" placeholder="Write or update notes for this file..."></textarea>
+		<div class="dialog-actions">
+			<a class="file-action-button" id="download-file" download>Download file</a>
+			<button class="file-action-button" id="save-file-note" type="button">Save notes</button>
+		</div>
+		<p class="dialog-status" id="dialog-status" role="status" aria-live="polite"></p>
+	</dialog>
 </body>
 </html>

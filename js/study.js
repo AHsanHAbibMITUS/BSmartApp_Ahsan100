@@ -46,7 +46,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     coursesGrid.querySelectorAll(".course-file-open").forEach((button) => {
-      button.addEventListener("click", () => openCourseFile(button.dataset.id));
+      button.addEventListener("click", () => {
+        openCourseFile(button.dataset.id).catch(() => {
+          showSharedToast("Could not open the course file.");
+        });
+      });
     });
   };
 
@@ -342,12 +346,11 @@ async function openCourseFile(courseId) {
   const url = URL.createObjectURL(file);
   const link = document.createElement("a");
   link.href = url;
-  link.download = file.name;
   link.target = "_blank";
+  link.rel = "noopener noreferrer";
   document.body.appendChild(link);
   link.click();
   link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 async function deleteCourseFile(courseId) {
