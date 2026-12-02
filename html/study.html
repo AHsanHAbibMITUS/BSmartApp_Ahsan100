@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>BSmart — Study Management</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="shared.js" defer></script>
+  <script src="study.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">B</span>
+        <span class="brand-name">B<span>Smart</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link active" href="study.html">
+          <span class="nav-icon">▤</span>
+          <span>Study Management</span>
+        </a>
+        <a class="nav-link" href="feature.html?tool=notes">
+          <span class="nav-icon">▧</span>
+          <span>My Notes</span>
+        </a>
+        <a class="nav-link" href="feature.html?tool=calendar">
+          <span class="nav-icon">▦</span>
+          <span>Calendar</span>
+        </a>
+        <a class="nav-link" href="feature.html?tool=tasks">
+          <span class="nav-icon">✓</span>
+          <span>Tasks</span>
+        </a>
+        <a class="nav-link" href="feature.html?tool=ai">
+          <span class="nav-icon">✧</span>
+          <span>AI Assistant</span>
+          <span class="nav-badge">AI</span>
+        </a>
+
+        <div class="nav-divider"></div>
+        <div class="workspace-label">PERSONAL GROWTH</div>
+
+        <a class="nav-link" href="career.html">
+          <span class="nav-icon">▱</span>
+          <span>Career Growth</span>
+        </a>
+        <a class="nav-link" href="feature.html?tool=goals">
+          <span class="nav-icon">◎</span>
+          <span>My Goals</span>
+        </a>
+        <a class="nav-link" href="profile.html">
+          <span class="nav-icon">◉</span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-user">
+          <div class="avatar avatar-small">N</div>
+          <div class="sidebar-user-copy">
+            <strong>BSmart User</strong>
+            <span>Personal workspace</span>
+          </div>
+          <a class="user-more" href="profile.html">•••</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu-button" id="mobileMenuButton" aria-label="Open menu">☰</button>
+          <div>
+            <p class="eyebrow">ACADEMIC PLANNER</p>
+            <h1 class="page-title">Study Management</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-button theme-button" id="themeButton" title="Toggle theme">◐</button>
+          <a class="topbar-profile" href="profile.html">
+            <span class="avatar">N</span>
+            <span class="profile-copy">
+              <strong>My Profile</strong>
+              <small>Personal account</small>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <div class="page-container">
+        <!-- COURSE TITLES -->
+        <section class="study-section" aria-labelledby="courseSectionTitle">
+          <div class="section-heading study-section-heading">
+            <div>
+              <p class="eyebrow">YOUR COURSES</p>
+              <h2 id="courseSectionTitle">Course Titles</h2>
+            </div>
+          </div>
+
+          <div class="panel study-form-panel">
+            <div class="study-form-grid course-form-grid">
+              <label class="study-field">
+                <span>Course title</span>
+                <input id="courseTitle" class="form-input" type="text" placeholder="e.g. Web Development">
+              </label>
+              <label class="study-field">
+                <span>Instructor <small>(optional)</small></span>
+                <input id="courseInstructor" class="form-input" type="text" placeholder="e.g. Dr. Rahman">
+              </label>
+              <label class="study-field course-file-field">
+                <span>Course file <small>(PDF, PPT/PPTX, image)</small></span>
+                <input
+                  id="courseFile"
+                  class="form-input file-input"
+                  type="file"
+                  accept=".pdf,.ppt,.pptx,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,image/*"
+                >
+              </label>
+              <button id="addCourseBtn" class="primary-button study-add-button" type="button">
+                Add Course <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="coursesGrid" class="study-card-grid"></div>
+        </section>
+
+        <!-- WEEKLY CLASS ROUTINE -->
+        <section class="study-section" aria-labelledby="routineSectionTitle">
+          <div class="section-heading study-section-heading">
+            <div>
+              <p class="eyebrow">WEEKLY SCHEDULE</p>
+              <h2 id="routineSectionTitle">Class Routine</h2>
+            </div>
+          </div>
+
+          <div class="panel study-form-panel">
+            <div class="study-form-grid routine-form-grid">
+              <label class="study-field">
+                <span>Course title</span>
+                <input id="routineCourseTitle" class="form-input" type="text" placeholder="e.g. Web Development">
+              </label>
+              <label class="study-field">
+                <span>Day</span>
+                <select id="routineDay" class="form-input">
+                  <option value="">Select day</option>
+                  <option>Saturday</option>
+                  <option>Sunday</option>
+                  <option>Monday</option>
+                  <option>Tuesday</option>
+                  <option>Wednesday</option>
+                  <option>Thursday</option>
+                  <option>Friday</option>
+                </select>
+              </label>
+              <label class="study-field">
+                <span>Start time</span>
+                <input id="routineStart" class="form-input" type="time">
+              </label>
+              <label class="study-field">
+                <span>End time</span>
+                <input id="routineEnd" class="form-input" type="time">
+              </label>
+              <label class="study-field">
+                <span>Room <small>(optional)</small></span>
+                <input id="routineRoom" class="form-input" type="text" placeholder="e.g. Room 204">
+              </label>
+              <button id="addRoutineBtn" class="primary-button study-add-button" type="button">
+                Add to Routine <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel routine-list-panel">
+            <div id="routineList" class="routine-list"></div>
+          </div>
+        </section>
+
+        <!-- ADD SUBJECT / SYLLABUS -->
+        <div class="panel" style="padding: 22px; margin-bottom: 22px;">
+          <h2 style="margin: 0 0 14px; font-size: 16px;">Add Subject & Syllabus Progress</h2>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <input id="subjectName" class="form-input" style="flex: 2; min-width: 200px;" placeholder="Subject name (e.g. Signals & Systems)">
+            <input id="totalChapters" class="form-input" type="number" min="1" style="flex: 1; min-width: 130px;" placeholder="Total chapters (e.g. 10)">
+            <button id="addSubjectBtn" class="primary-button">Add Subject <span>→</span></button>
+          </div>
+        </div>
+
+        <!-- SUBJECTS LIST -->
+        <div class="section-heading" style="margin-bottom: 14px;">
+          <h2>Your Subjects (<span id="subjectCount">0</span>)</h2>
+        </div>
+        <div id="subjectsGrid" class="tools-grid"></div>
+
+        <footer class="footer">
+          <span>© <span id="footerYear">2026</span> BSmart. All rights reserved.</span>
+          <span>Made for a smarter everyday <b>✦</b></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

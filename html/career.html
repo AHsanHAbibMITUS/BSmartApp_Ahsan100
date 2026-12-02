@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>BSmart — Career Growth</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="shared.js" defer></script>
+  <script src="career.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">B</span>
+        <span class="brand-name">B<span>Smart</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="study.html">
+          <span class="nav-icon">▤</span>
+          <span>Study Management</span>
+        </a>
+        <a class="nav-link" href="feature.html?tool=notes">
+          <span class="nav-icon">▧</span>
+          <span>My Notes</span>
+        </a>
+        <a class="nav-link" href="feature.html?tool=calendar">
+          <span class="nav-icon">▦</span>
+          <span>Calendar</span>
+        </a>
+        <a class="nav-link" href="feature.html?tool=tasks">
+          <span class="nav-icon">✓</span>
+          <span>Tasks</span>
+        </a>
+        <a class="nav-link" href="feature.html?tool=ai">
+          <span class="nav-icon">✧</span>
+          <span>AI Assistant</span>
+          <span class="nav-badge">AI</span>
+        </a>
+
+        <div class="nav-divider"></div>
+        <div class="workspace-label">PERSONAL GROWTH</div>
+
+        <a class="nav-link active" href="career.html">
+          <span class="nav-icon">▱</span>
+          <span>Career Growth</span>
+        </a>
+        <a class="nav-link" href="feature.html?tool=goals">
+          <span class="nav-icon">◎</span>
+          <span>My Goals</span>
+        </a>
+        <a class="nav-link" href="profile.html">
+          <span class="nav-icon">◉</span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-user">
+          <div class="avatar avatar-small">N</div>
+          <div class="sidebar-user-copy">
+            <strong>BSmart User</strong>
+            <span>Personal workspace</span>
+          </div>
+          <a class="user-more" href="profile.html">•••</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu-button" id="mobileMenuButton" aria-label="Open menu">☰</button>
+          <div>
+            <p class="eyebrow">FUTURE & SKILLS</p>
+            <h1 class="page-title">Career Growth</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-button theme-button" id="themeButton" title="Toggle theme">◐</button>
+          <a class="topbar-profile" href="profile.html">
+            <span class="avatar">N</span>
+            <span class="profile-copy">
+              <strong>My Profile</strong>
+              <small>Personal account</small>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <div class="page-container">
+        <div class="dashboard-grid" style="margin-top: 0;">
+          <!-- SKILL TRACKER -->
+          <div class="panel" style="padding: 22px;">
+            <div class="panel-heading" style="margin-bottom: 14px;">
+              <div>
+                <p class="eyebrow">SKILL ROADMAP</p>
+                <h2>Skills to Master</h2>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+              <input id="skillInput" class="form-input" placeholder="e.g. JavaScript ES6, Git, React...">
+              <button id="addSkillBtn" class="primary-button">Add</button>
+            </div>
+
+            <div id="skillsList"></div>
+          </div>
+
+          <!-- JOB / INTERNSHIP APPLICATION TRACKER -->
+          <div class="panel" style="padding: 22px;">
+            <div class="panel-heading" style="margin-bottom: 14px;">
+              <div>
+                <p class="eyebrow">OPPORTUNITIES</p>
+                <h2>Application Tracker</h2>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;">
+              <input id="companyInput" class="form-input" placeholder="Company or Role (e.g. Frontend Intern)">
+              <div style="display: flex; gap: 8px;">
+                <select id="appStatus" class="form-input">
+                  <option value="Applied">Applied</option>
+                  <option value="Interview">Interview</option>
+                  <option value="Offer">Offer</option>
+                  <option value="Wishlist">Wishlist</option>
+                </select>
+                <button id="addAppBtn" class="primary-button">Track</button>
+              </div>
+            </div>
+
+            <div id="appsList"></div>
+          </div>
+        </div>
+
+        <footer class="footer">
+          <span>© <span id="footerYear">2026</span> BSmart. All rights reserved.</span>
+          <span>Made for a smarter everyday <b>✦</b></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

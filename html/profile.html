@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>BSmart — My Profile</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="shared.js" defer></script>
+  <script src="profile.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">B</span>
+        <span class="brand-name">B<span>Smart</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="study.html">
+          <span class="nav-icon">▤</span>
+          <span>Study Management</span>
+        </a>
+        <a class="nav-link" href="feature.html?tool=notes">
+          <span class="nav-icon">▧</span>
+          <span>My Notes</span>
+        </a>
+        <a class="nav-link" href="feature.html?tool=calendar">
+          <span class="nav-icon">▦</span>
+          <span>Calendar</span>
+        </a>
+        <a class="nav-link" href="feature.html?tool=tasks">
+          <span class="nav-icon">✓</span>
+          <span>Tasks</span>
+        </a>
+        <a class="nav-link" href="feature.html?tool=ai">
+          <span class="nav-icon">✧</span>
+          <span>AI Assistant</span>
+          <span class="nav-badge">AI</span>
+        </a>
+
+        <div class="nav-divider"></div>
+        <div class="workspace-label">PERSONAL GROWTH</div>
+
+        <a class="nav-link" href="career.html">
+          <span class="nav-icon">▱</span>
+          <span>Career Growth</span>
+        </a>
+        <a class="nav-link" href="feature.html?tool=goals">
+          <span class="nav-icon">◎</span>
+          <span>My Goals</span>
+        </a>
+        <a class="nav-link active" href="profile.html">
+          <span class="nav-icon">◉</span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-user">
+          <div class="avatar avatar-small">N</div>
+          <div class="sidebar-user-copy">
+            <strong>BSmart User</strong>
+            <span>Personal workspace</span>
+          </div>
+          <a class="user-more" href="profile.html">•••</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu-button" id="mobileMenuButton" aria-label="Open menu">☰</button>
+          <div>
+            <p class="eyebrow">ACCOUNT SETTINGS</p>
+            <h1 class="page-title">My Profile</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-button theme-button" id="themeButton" title="Toggle theme">◐</button>
+          <a class="topbar-profile" href="profile.html">
+            <span class="avatar">N</span>
+            <span class="profile-copy">
+              <strong>My Profile</strong>
+              <small>Personal account</small>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <div class="page-container">
+        <div class="panel" style="padding: 25px; max-width: 560px;">
+          <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 22px;">
+            <div class="avatar" id="profilePreviewAvatar" style="width: 54px; height: 54px; font-size: 22px;">N</div>
+            <div>
+              <h2 id="profilePreviewName" style="margin: 0; font-size: 18px;">BSmart User</h2>
+              <p id="profilePreviewTag" style="margin: 4px 0 0; color: var(--muted); font-size: 11px;">Personal workspace</p>
+            </div>
+          </div>
+
+          <form id="profileForm">
+            <label class="form-label" for="userNameInput">Display Name</label>
+            <input id="userNameInput" class="form-input" type="text" maxlength="30" placeholder="Enter your name" required>
+
+            <label class="form-label" for="userTagInput">Workspace Subtitle / Role</label>
+            <input id="userTagInput" class="form-input" type="text" maxlength="40" placeholder="e.g. CSE Student / Web Developer">
+
+            <div style="margin-top: 20px; display: flex; gap: 10px;">
+              <button type="submit" class="primary-button">Save Profile <span>→</span></button>
+              <button type="button" id="exportDataBtn" class="ghost-button">Backup Data (JSON)</button>
+            </div>
+          </form>
+        </div>
+
+        <footer class="footer">
+          <span>© <span id="footerYear">2026</span> BSmart. All rights reserved.</span>
+          <span>Made for a smarter everyday <b>✦</b></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
